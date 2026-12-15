@@ -1,0 +1,4 @@
+# Never publish: internal notes and the original source zip
+project-doc.md
+_original/
+.DS_Store
