@@ -4,7 +4,7 @@ const TX_REGIONS = [
   "id": "plains",
   "name": "Panhandle and Plains",
   "sub": "Amarillo, Lubbock, Childress",
-  "color": "#d9b77e",
+  "color": "#cdb084",
   "areas": [
    "Panhandle",
    "Lubbock Plains",
@@ -70,7 +70,7 @@ const TX_REGIONS = [
   "id": "north",
   "name": "North Texas",
   "sub": "Wichita Falls, Fort Worth, Dallas",
-  "color": "#3f8f8c",
+  "color": "#5f7f78",
   "areas": [
    "Wichita Falls",
    "Fort Worth - Dallas"
@@ -112,7 +112,7 @@ const TX_REGIONS = [
   "id": "east",
   "name": "East Texas",
   "sub": "Tyler, Texarkana, Lufkin",
-  "color": "#c9553a",
+  "color": "#a8573a",
   "areas": [
    "Tyler - Texarkana",
    "Lufkin - Piney Woods"
@@ -156,7 +156,7 @@ const TX_REGIONS = [
   "id": "farwest",
   "name": "Far West Texas",
   "sub": "El Paso, Midland, Pecos, Alpine",
-  "color": "#7a451e",
+  "color": "#6e4a2e",
   "areas": [
    "El Paso",
    "Midland - Permian Basin",
@@ -193,7 +193,7 @@ const TX_REGIONS = [
   "id": "bigcountry",
   "name": "Big Country",
   "sub": "Abilene, San Angelo",
-  "color": "#498559",
+  "color": "#4f6e4a",
   "areas": [
    "Abilene",
    "San Angelo"
@@ -229,7 +229,7 @@ const TX_REGIONS = [
   "id": "central",
   "name": "Central Texas",
   "sub": "Waco, Austin, Bryan - College Station",
-  "color": "#6b5ec3",
+  "color": "#6c6a86",
   "areas": [
    "Waco - Austin",
    "Bryan - College Station"
@@ -261,7 +261,7 @@ const TX_REGIONS = [
   "id": "hill",
   "name": "Hill Country and Del Rio",
   "sub": "Kerrville, Del Rio",
-  "color": "#7cc48a",
+  "color": "#93a57a",
   "areas": [
    "Kerrville - Hill Country",
    "Del Rio"
@@ -291,7 +291,7 @@ const TX_REGIONS = [
   "id": "gulf",
   "name": "Houston and Coastal Plains",
   "sub": "Houston, Katy, Victoria",
-  "color": "#da8cdb",
+  "color": "#a87e74",
   "areas": [
    "Houston",
    "Victoria"
@@ -316,7 +316,7 @@ const TX_REGIONS = [
   "id": "segulf",
   "name": "Southeast Texas Gulf Coast",
   "sub": "Beaumont, Galveston, Freeport, Matagorda Bay",
-  "color": "#2d5fa8",
+  "color": "#4f6a82",
   "areas": [
    "Beaumont (coast)",
    "Galveston and Brazoria coast",
@@ -337,7 +337,7 @@ const TX_REGIONS = [
   "id": "coast",
   "name": "South Texas Gulf Coast",
   "sub": "Corpus Christi, Port Aransas, South Padre",
-  "color": "#2f9fc4",
+  "color": "#7895a0",
   "areas": [
    "Corpus Christi (coast)",
    "Lower Rio Grande coast"
@@ -357,7 +357,7 @@ const TX_REGIONS = [
   "id": "south",
   "name": "South Texas",
   "sub": "San Antonio, Laredo, McAllen",
-  "color": "#e6c53f",
+  "color": "#c49a4a",
   "areas": [
    "San Antonio",
    "Laredo",
