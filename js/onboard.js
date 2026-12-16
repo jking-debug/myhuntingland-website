@@ -4,7 +4,10 @@
 
 const PRICING = {
   planName: 'Lease manager plan', month: 25, trialDays: 0,
-  placementPct: 10,            // percent of dues, each year, for members found on MyHuntingLand (non-circumvention agreement)
+  placementPct: 10,            // percent of first-season dues, for hunters found on MyHuntingLand (non-circumvention agreement)
+  placementRenewalPct: 5,      // percent of each renewal season's dues, for those same hunters
+  agentSharePct: 50,           // share of the placement fee paid to the MyHuntingLand agent who brought the hunter
+  agentHoldDays: 30,           // days after dues are collected before an agent commission is payable
   dayPct: 10,                  // percent of each day hunt, taken from the guide's payout
   featLease: 49,               // Featured Listing for a lease, dollars per 30 days (placeholder)
   featDay: 29,                 // Featured Day Hunt, dollars per 30 days (placeholder)
@@ -245,7 +248,7 @@ function regStep2(R) {
 }
 function planBox(compact) {
   return '<div class="plan' + (compact ? ' plan-c' : '') + '"><div class="plan-h"><div><strong>' + PRICING.planName + '</strong><div class="small muted">Includes your listing, the AI listing writer and the full manager portal.</div></div><div class="plan-p"><b>' + money(PRICING.month) + '</b><span>/ month per property to manage it</span></div></div>' +
-    '<ul class="plan-l"><li>' + ic('check', 15) + '<span><strong>One plan per property.</strong> ' + money(PRICING.month) + ' a month covers your listing, the AI listing writer and managing the property in the portal.</span></li><li>' + ic('check', 15) + '<span>Unlimited hunters, dues, rosters, work days, harvest logs and documents</span></li><li>' + ic('check', 15) + '<span><strong>' + PRICING.placementPct + '% success fee on dues,</strong> each year, for each hunter or group found through MyHuntingLand. We have an agreement with you that hunters found here stay on MyHuntingLand billing. Hunters you invite yourself are free of fees.</span></li><li>' + ic('check', 15) + '<span>Day hunts: ' + PRICING.dayPct + '% platform fee, taken from the guide\'s payout.</span></li></ul>' +
+    '<ul class="plan-l"><li>' + ic('check', 15) + '<span><strong>One plan per property.</strong> ' + money(PRICING.month) + ' a month covers your listing, the AI listing writer and managing the property in the portal.</span></li><li>' + ic('check', 15) + '<span>Unlimited hunters, dues, rosters, work days, harvest logs and documents</span></li><li>' + ic('check', 15) + '<span><strong>' + PRICING.placementPct + '% success fee on first-season dues, then ' + PRICING.placementRenewalPct + '% each renewal,</strong> for each hunter or group found through MyHuntingLand. We have an agreement with you that hunters found here stay on MyHuntingLand billing. Hunters you invite yourself are free of fees.</span></li><li>' + ic('check', 15) + '<span>Day hunts: ' + PRICING.dayPct + '% platform fee, taken from the guide\'s payout.</span></li></ul>' +
     '<div class="plan-free">' + ic('users', 18) + '<span><strong>Hunters pay their own way.</strong> Summaries are free and they can open 3 full listings free. Then a plan unlocks every listing, includes 5 contacts a month and the hunter portal, and extra contacts are $5 credits.</span></div></div>';
 }
 function reviewRow(label, val, step) { return '<div class="rv-row"><span class="rv-k">' + label + '</span><span class="rv-v">' + val + '</span><button type="button" class="btn btn-ghost btn-sm" data-act="rg-edit" data-id="' + step + '">Edit</button></div>'; }
@@ -324,7 +327,7 @@ A.views.manager.dashboard = function () {
   if (S.fresh && (!S.published || S.members.length < (r.existing || 0))) {
     pre = '<div class="card setup mb16"><div class="row between row-wrap"><div><h3>Finish setting up ' + esc(r.name) + '</h3><div class="small muted">A few steps and you are live.</div></div><button type="button" class="btn btn-sm" data-act="go" data-id="manager-welcome">See checklist</button></div></div>';
   }
-  const t = S.plan && S.plan.trialEnds ? '<div class="note note-blue mb16">' + ic('shield', 18) + '<span><strong>Your plan is active.</strong> ' + money(PRICING.month) + ' a month per property, listing included. We take ' + PRICING.placementPct + '% of dues, each year, only for hunters found through MyHuntingLand. Your hunters pay MyHuntingLand their own subscription, never you. <button type="button" class="linkbtn" data-act="go" data-id="manager-billing">Billing</button></span></div>' : '';
+  const t = S.plan && S.plan.trialEnds ? '<div class="note note-blue mb16">' + ic('shield', 18) + '<span><strong>Your plan is active.</strong> ' + money(PRICING.month) + ' a month per property, listing included. We take ' + PRICING.placementPct + '% of first-season dues and ' + PRICING.placementRenewalPct + '% of each renewal, only for hunters found through MyHuntingLand. Your hunters pay MyHuntingLand their own subscription, never you. <button type="button" class="linkbtn" data-act="go" data-id="manager-billing">Billing</button></span></div>' : '';
   return pre + t + baseDash();
 };
 
@@ -403,10 +406,10 @@ function billingView() {
     '<tr><td><strong>Hunters</strong></td><td>Browse summaries, open 3 full listings free, then use a plan to open every listing and contact properties. Book a day hunt any time.</td><td>$19 / month plan (5 contacts a month included), $5 per extra contact. Day hunt booking: $0.</td></tr>' +
     '<tr><td><strong>Hunters</strong></td><td>Use the hunter portal for their lease: visits, guest passes, harvest, dues</td><td>Covered by the same hunter plan. Placeholder prices.</td></tr>' +
     '<tr><td><strong>You, the lease manager</strong></td><td>Run the lease program and list on the marketplace</td><td>' + money(PRICING.month) + ' / month per property, listing and AI listing writer included.</td></tr>' +
-    '<tr><td><strong>You, when we find you a hunter</strong></td><td>A hunter or group applies from the marketplace and signs</td><td>' + PRICING.placementPct + '% of their dues, each year, for as long as they are a hunter. Hunters you invite yourself: no fee.</td></tr>' +
+    '<tr><td><strong>You, when we find you a hunter</strong></td><td>A hunter or group applies from the marketplace and signs</td><td>' + PRICING.placementPct + '% of their first-season dues, then ' + PRICING.placementRenewalPct + '% of each renewal, for as long as they are a hunter. Hunters a MyHuntingLand agent brings you cost the same; we pay the agent. Hunters you invite yourself: no fee.</td></tr>' +
     '<tr><td><strong>Guides and day hunts</strong></td><td>A guest books and pays online</td><td>' + PRICING.dayPct + '% of the hunt, taken from your payout. Guests pay no platform fee.</td></tr></tbody></table></div>' +
     '<p class="xs muted mt8">' + PRICING.notes + ' Card and bank processing fees from the payment provider are separate and still to be decided.</p></div>';
-  const led = '<div class="card mt16"><h3>Success fees</h3>' + (F.length ? '<div class="tblwrap"><table class="tbl"><thead><tr><th>Hunter</th><th>Dues</th><th>Fee (' + PRICING.placementPct + '%)</th><th>Date</th><th>Status</th></tr></thead><tbody>' + F.slice().reverse().map(function (f) {
+  const led = '<div class="card mt16"><h3>Success fees</h3>' + (F.length ? '<div class="tblwrap"><table class="tbl"><thead><tr><th>Hunter</th><th>Dues</th><th>Fee (' + PRICING.placementPct + '% / ' + PRICING.placementRenewalPct + '%)</th><th>Date</th><th>Status</th></tr></thead><tbody>' + F.slice().reverse().map(function (f) {
     return '<tr><td><strong>' + esc(f.who) + '</strong><div class="small muted">' + esc(f.note) + (f.sample ? ' · sample' : '') + '</div></td><td>' + money(f.base) + '</td><td><strong>' + money(f.fee) + '</strong></td><td class="nowrap">' + fmtD(f.date) + '</td><td>' + (f.status === 'paid' ? '<span class="badge b-ok">Paid</span>' : '<span class="badge b-warn">Due with dues</span>') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="small muted">No fees yet. A fee appears here, each year, for each hunter or group who found you on MyHuntingLand and pays dues.</p>') + '</div>';
   return pagehead('Billing', 'MyHuntingLand is paid by lease managers. Your hunters pay MyHuntingLand their own subscription plan.') + kp + pay + who + led;
 }

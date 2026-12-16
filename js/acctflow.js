@@ -146,7 +146,7 @@ function planView() {
     '<div class="field"><label class="f" for="pl-name">Name on card</label><input id="pl-name" type="text" autocomplete="cc-name" value="' + esc(ac.name) + '"></div>' +
     '<div class="field"><label class="f" for="pl-n">Card number</label><input id="pl-n" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242"></div>' +
     '<div class="grid3"><div class="field"><label class="f" for="pl-e">Expires</label><input id="pl-e" type="text" placeholder="MM/YY" autocomplete="cc-exp"></div><div class="field"><label class="f" for="pl-c">CVC</label><input id="pl-c" type="text" inputmode="numeric" placeholder="123" autocomplete="cc-csc"></div><div class="field"><label class="f" for="pl-z">ZIP</label><input id="pl-z" type="text" inputmode="numeric" autocomplete="postal-code"></div></div>' +
-    '<label class="check"><input type="checkbox" id="pl-terms"> I agree to the MyHuntingLand terms and the plan pricing, including the ' + PRICING.placementPct + '% of dues on hunters found through MyHuntingLand.</label>' +
+    '<label class="check"><input type="checkbox" id="pl-terms"> I agree to the MyHuntingLand terms and the plan pricing, including ' + PRICING.placementPct + '% of first-season dues and ' + PRICING.placementRenewalPct + '% of each renewal on hunters found through MyHuntingLand.</label>' +
     '<div id="pl-err" class="small err-t mt8" role="alert"></div>' +
     '<button type="button" class="btn btn-yellow btn-lg btn-block mt8" data-act="plan-pay">Pay ' + money(p) + ' and continue</button>' +
     '<p class="xs muted mt8">' + ic('shield', 13) + ' Next you register your property inside your account.</p></div></div>';
@@ -238,7 +238,7 @@ const MG_FAQ = [
   ['Do I have to register my property before I can list it?', 'Yes. Your property record is what the AI listing is written from, so registration comes first. It also happens inside your account, never on the public site. Right after you sign up and start your plan we take you straight to it.'],
   ['Why do I pay before I register?', 'Your plan covers the property you register, so the account and plan are set up first. You see the price before you pay, and you can cancel any time.'],
   ['I only want to fill a few open spots. Is that okay?', 'Yes. Tell us how many spots are open and the price. AI builds the listing for just those spots. You can also lease the whole property to one group.'],
-  ['I already have hunters. Can I bring them?', 'Yes. Invite them from your dashboard. Hunters you invite yourself carry no fee. The ' + PRICING.placementPct + '% of dues only applies to hunters MyHuntingLand finds you.'],
+  ['I already have hunters. Can I bring them?', 'Yes. Invite them from your dashboard. Hunters you invite yourself carry no fee. The ' + PRICING.placementPct + '% first-season and ' + PRICING.placementRenewalPct + '% renewal fee only applies to hunters MyHuntingLand finds you.'],
   ['Can I register more than one property?', 'Yes. Add more from your dashboard. Each property has its own hunters, dues and listing, and its own monthly plan. Your card and team carry over.'],
   ['What do hunters see?', 'Your listing with photos, game, amenities, price and open spots. Hunters browse summaries free and open 3 full listings free, then pay their own plan. They never pay you through us for browsing.'],
   ['Can I change things after I register?', 'Everything. Edit the property, change the price, add photos or unpublish the listing from your dashboard at any time.']
