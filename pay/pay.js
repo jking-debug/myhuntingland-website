@@ -58,6 +58,11 @@
     tr.appendChild(a); tr.appendChild(b); table.appendChild(tr);
   }
 
+  function feeName(f) {
+    var n = String(f.name || 'Harvest fee'), sp = String(f.species || '');
+    return sp && n.toLowerCase().indexOf(sp.toLowerCase()) < 0 ? n + ' (' + sp + ')' : n;
+  }
+
   var token = findToken();
   var p = null;
   var KIND = { deposit: 'Deposit', balance: 'Balance', harvest: 'Harvest fees', addon: 'Add-on payment' };
@@ -74,15 +79,19 @@
 
     var lines = $('lines'); lines.textContent = '';
     (p.lines || []).forEach(function (l) { row(lines, l.label + (Number(l.qty) > 1 ? ' x ' + l.qty : ''), money(l.amount_cents)); });
-    (p.harvest_charges || []).forEach(function (h) { row(lines, 'Harvest fee: ' + (h.species ? h.species + ' ' : '') + '(' + h.name + ')' + (h.paid_at ? ', paid' : ''), money(h.amount_cents)); });
     var totals = $('totals'); totals.textContent = '';
     row(totals, 'Trip total', money(p.total_cents), 'total');
-    if (p.tax_cents) row(totals, 'Includes lodging tax', money(p.tax_cents));
+    var taxLine = (p.lines || []).some(function (l) { return l.kind === 'tax'; });
+    if (p.tax_cents && !taxLine) row(totals, 'Includes lodging tax', money(p.tax_cents));
     row(totals, 'Paid so far', money(p.paid_cents));
-    if (p.total_cents - p.paid_cents > 0) row(totals, 'Left on the trip', money(p.total_cents - p.paid_cents) + (p.balance_due_on ? ' (due ' + day(p.balance_due_on) + ')' : ''));
+    if (p.total_cents - p.paid_cents > 0) row(totals, 'Left on the trip' + (p.balance_due_on ? ', due ' + day(p.balance_due_on) : ''), money(p.total_cents - p.paid_cents));
+    var hv = p.harvest_charges || [];
+    var harvest = $('harvest'); harvest.textContent = '';
+    $('harvestBox').hidden = !hv.length;
+    hv.forEach(function (h) { row(harvest, feeName(h) + (h.paid_at ? ' (paid)' : ''), money(h.amount_cents)); });
     var poss = (p.kind === 'harvest' ? [] : (p.possible_harvest_fees || []));
     $('harvestPossible').hidden = !poss.length;
-    if (poss.length) text('harvestPossible', 'Fees only if you harvest: ' + poss.map(function (f) { return f.species + ' ' + money(f.amount_cents) + ' (' + f.name + ')'; }).join('; '));
+    if (poss.length) text('harvestPossible', 'Fees only if you harvest: ' + poss.map(function (f) { return feeName(f) + ' ' + money(f.amount_cents); }).join('; '));
     var terms = p.deposit_terms && p.deposit_terms.text;
     $('terms').hidden = !terms; if (terms) text('terms', 'Deposit terms: ' + terms);
 
