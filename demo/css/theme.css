@@ -6,23 +6,22 @@
 body { background: var(--paper); color: var(--ink); }
 
 /* brand wordmark keeps its own weights */
-.logo-word { font-family: Inter, system-ui, sans-serif; font-weight: 700; letter-spacing: -.02em; color: var(--forest-d); }
+.logo-word { font-family: 'Figtree', system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; color: var(--forest-d); }
 .logo-word .logo-my { font-weight: 400; }
 
 /* demo bar */
 .protobar { background: #101C14; border-bottom: 1px solid rgba(243,238,227,.12); }
-.protobar .tag { color: #A8A391; font-weight: 600; letter-spacing: .14em; font-size: 12px; }
+.protobar .tag { color: #A8A391; }
 .seg { background: rgba(243,238,227,.06); border: 1px solid rgba(243,238,227,.12); }
 .seg button[aria-pressed="true"] { background: var(--yellow); color: #fff; }
 .pb-btn { border-color: rgba(243,238,227,.28); }
 
 /* header */
 .hdr { background: rgba(250,247,240,.96); border-bottom: 1px solid var(--line); }
-.nav a, .nav button { font-weight: 500; font-size: 16px; }
 .nav a[aria-current="page"], .nav button[aria-current="page"] { background: transparent; color: var(--forest-d); box-shadow: inset 0 -2px 0 var(--yellow); border-radius: 0; }
 
 /* buttons */
-.btn { border-color: #CFC6B2; font-weight: 600; letter-spacing: .01em; border-radius: 8px; }
+.btn { border-color: #CFC6B2; border-radius: 8px; }
 .btn-primary { background: var(--forest); border-color: var(--forest); color: #fff; }
 .btn-primary:hover { background: var(--forest-d); }
 .btn-yellow { background: var(--yellow); border-color: var(--yellow); color: #fff !important; }
@@ -30,12 +29,12 @@ body { background: var(--paper); color: var(--ink); }
 .btn-yellow .ic, .btn-yellow svg { color: #fff; stroke: currentColor; }
 
 /* badges and chips: small caps labels, not candy pills */
-.badge { border-radius: 4px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; }
-.lcard .badges .badge { background: rgba(253,251,247,.95); box-shadow: none; border: 1px solid rgba(0,0,0,.06); }
+.badge { border-radius: 6px; }
+.lcard .badges .badge { background: rgba(253,251,247,.95); box-shadow: none; border: 0; outline: 1px solid rgba(0,0,0,.06); outline-offset: -1px; }
 .tbadge.t-annual { background: var(--forest-d) !important; color: #F3EEE3 !important; }
 .tbadge.t-seasonal { background: #5B4636 !important; color: #F3EEE3 !important; }
 .tbadge.t-day { background: var(--yellow) !important; color: #fff !important; }
-.chip { border-radius: 6px; font-weight: 500; background: var(--sage); color: var(--forest-d); }
+.chip { border-radius: 6px; background: var(--sage); color: var(--forest-d); }
 .schip { background: var(--forest); color: #fff; border-radius: 6px; }
 
 /* hero bands */
@@ -49,7 +48,6 @@ body { background: var(--paper); color: var(--ink); }
 .lcard { border-radius: 10px; box-shadow: none; transition: border-color .15s, transform .15s; }
 .lcard:hover { transform: none; border-color: #C8BEA8; }
 .lcard.sel { outline: 2px solid var(--yellow); outline-offset: 0; }
-.lcard h3 { font-size: 21px; }
 .lcard .price { font-family: var(--serif); font-weight: 600; color: var(--forest-d); }
 .sticky-card, .dhcard, .hgcard, .ao-sect, .s5-kpi, .deckcard, .sheet, .plan { box-shadow: none; border-radius: 10px; }
 .modal { border-radius: 12px; }
@@ -73,6 +71,3 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); bo
 /* chatbot launcher */
 .cb-launch { background: var(--forest-d) !important; border-radius: 8px !important; }
 
-/* keep the day hunt search button on the chip row, as before (Inter runs a touch wider than the old font) */
-.dh-search .sb-foot .rchip { font-size: 15px; padding-left: 12px; padding-right: 12px; }
-.dh-search .sb-foot { gap: 8px; }

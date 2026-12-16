@@ -407,7 +407,7 @@
         const id = reg.dataset.rg, r = REGION_BY[id]; if (!r) return;
         svg.querySelectorAll('.cty.rgl[data-rg="' + id + '"]').forEach(function (n) { n.classList.add('rghov'); });
         const N = typeof regionCounts === 'function' ? regionCounts()[id] : 0;
-        t.innerHTML = '<b>' + r.name + '</b><span>' + r.sub + '</span><em>' + (N ? N + ' open ' + noun(N) + ' · ' : '') + 'Click to zoom in</em>'; t.style.display = 'block';
+        t.innerHTML = '<b>' + r.name + '</b><em>' + (N ? N + ' open ' + noun(N) + ' · ' : '') + 'Click to zoom in</em>'; t.style.display = 'block';
       } else {
         const n = cty.dataset.id, b = svg.querySelector('.stbadge[data-c="' + CSS.escape(n) + '"]'); if (b) b.classList.add('hl');
         const c = (typeof countyCounts === 'function' ? countyCounts()[n] : 0) || 0, on = curF().counties.indexOf(n) >= 0, out = cty.classList.contains('dim');
