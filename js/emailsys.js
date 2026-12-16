@@ -67,7 +67,7 @@
   const SETUP = [
     ['Mail domains', 'Send from subdomains so one mistake never hurts the others: notifications from mail.myhuntingland.com, newsletters from news.myhuntingland.com, outreach from a separate look-alike domain.', 'Josh buys the extra domain; we add DNS'],
     ['Authentication', 'SPF, DKIM and DMARC on every sending domain. Start DMARC at monitor, then enforce.', 'CTO sets up with the email provider'],
-    ['Email providers', 'Transactional (receipts, alerts, invites) through a developer email service built into the app. Newsletters, lifecycle and outreach through the marketing platform that holds our contacts. We recommend HubSpot, since Hummingbird already uses it.', 'Josh approves the accounts'],
+    ['Email providers', 'Transactional (receipts, alerts, invites) through a developer email service built into the app. Newsletters, lifecycle and outreach through the marketing platform that holds our contacts.', 'Josh approves the accounts'],
     ['One-click unsubscribe', 'Every marketing email has a visible unsubscribe link and the one-click unsubscribe header. Opt-outs apply within 24 hours (the law allows 10 business days).', 'Built into every template'],
     ['Preference center', 'One page where people choose newsletters, offers and product updates. Receipts, security and billing cannot be turned off.', 'Built (see the page linked above)'],
     ['Physical address', 'Marketing emails must include a real mailing address. Use the business address once the LLC is formed.', 'Josh supplies it'],
