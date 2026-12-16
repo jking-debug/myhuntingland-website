@@ -14,7 +14,12 @@
     if (m) { location.replace('/sign/?t=' + m[1].toLowerCase()); return; }
     // Outfitter waiver and contract links: /d/<token>
     var d = location.pathname.match(/^\/d\/([0-9a-fA-F-]{36})\/?$/);
-    if (d) location.replace('/d/?t=' + d[1].toLowerCase());
+    if (d) { location.replace('/d/?t=' + d[1].toLowerCase()); return; }
+    // Invite links from the app and invite emails: /join/<code or token>, /manage/<property id>
+    var j = location.pathname.match(/^\/join\/([A-Za-z0-9-]{3,64})\/?$/);
+    if (j) { location.replace('/join/?c=' + encodeURIComponent(j[1])); return; }
+    var g = location.pathname.match(/^\/manage\/([A-Za-z0-9-]{3,64})\/?$/);
+    if (g) location.replace('/join/?m=' + encodeURIComponent(g[1]));
   })();
 </script>
 <style>

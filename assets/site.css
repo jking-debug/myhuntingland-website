@@ -109,3 +109,4 @@ footer.site a:hover { color: var(--forest); text-decoration: underline; }
   .cta-row .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.code { font-size: 22px; letter-spacing: .04em; color: var(--forest-d); overflow-wrap: anywhere; }
