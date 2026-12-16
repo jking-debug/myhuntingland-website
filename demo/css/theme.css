@@ -80,3 +80,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); bo
   background-size: cover, cover; background-position: center, center 58%; background-repeat: no-repeat;
   border-bottom: 2px solid var(--yellow);
 }
+/* a different photo per page: deer on leases, waterfowl on day hunts */
+.hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.35), rgba(16,26,19,.1)), url("/assets/photos/banner-buck.jpg"); background-size: cover, cover; background-position: center, right center; }
+.dh-hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.88) 0%, rgba(16,26,19,.66) 50%, rgba(16,26,19,.35) 100%), url("/assets/photos/banner-waterfowl.jpg"); background-position: center, center 38%; }
+@media (max-width: 700px) { .hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.82), rgba(16,26,19,.6)), url("/assets/photos/banner-buck.jpg"); } .dh-hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.72), rgba(16,26,19,.45)), url("/assets/photos/banner-waterfowl.jpg"); background-position: center, 60% 38%; } }

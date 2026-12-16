@@ -214,7 +214,7 @@ function spotsLeft(l, date) {
   window.viewDayHunts = function () {
     const f = A.S.fd, P = pool(), cnt = {};
     P.forEach(function (l) { cnt[countyOf(l)] = 1; });
-    return '<section class="hero dh-hero"><div class="wrap"><div class="kicker">Texas day hunts</div><h1>Book a day hunt in Texas</h1><p class="lead">Day hunts are booked one day at a time: pick a date, pick your hunters, and go. No membership and no annual agreement.</p><h2 class="sr">Search day hunts</h2>' +
+    return '<section class="hero dh-hero"><div class="wrap"><div class="kicker">Texas day hunts</div><h1>Book a Day Hunt, Guided Day Hunt, or Hunt with Lodging</h1><p class="lead">Day hunts are booked one day at a time: pick a date, pick your hunters, and go. No membership and no annual agreement.</p><h2 class="sr">Search day hunts</h2>' +
       
       searchHtml() + '</div></section>' +
       '<section class="dh-band"><div class="wrap dh-grid"><div class="dh-map">' + texasMapHtml() + '</div><div class="dh-side">' + tilesHtml() + '</div></div></section>' +
