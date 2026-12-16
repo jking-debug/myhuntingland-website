@@ -100,6 +100,18 @@ details p { margin: 0 0 16px; color: var(--ink2); }
 .band .btn-ghost:hover { background: rgba(255,255,255,.08); }
 .band .cta-row { justify-content: center; }
 
+/* what you can book, right under the hero */
+section.offers { padding: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.offers .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.offer { display: block; padding: 34px 26px 30px; text-decoration: none; color: inherit; border-left: 1px solid var(--line); transition: background .15s; }
+.offer:first-child { border-left: 0; padding-left: 0; }
+.offer:hover { background: var(--card); }
+.offer .num { display: block; font-family: var(--serif); font-size: 14px; color: var(--brass); letter-spacing: .08em; margin-bottom: 10px; }
+.offer h3 { margin: 0 0 8px; font-size: 24px; color: var(--forest-d); }
+.offer p { margin: 0 0 14px; color: var(--ink2); font-size: 15px; line-height: 1.55; }
+.offer .more { font-size: 13px; font-weight: 600; color: var(--forest); letter-spacing: .02em; }
+.offer .more::after { content: " \2192"; }
+
 /* footer */
 footer.site { background: var(--forest-d); color: #A8A391; border-top: 1px solid var(--line); padding: 36px 0; font-size: 15px; color: var(--muted); }
 footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
@@ -118,6 +130,9 @@ footer.site a:hover { color: #fff; text-decoration: underline; }
 .draft strong { color: #4A3600; }
 
 @media (max-width: 900px) {
+  .offers .wrap { grid-template-columns: 1fr 1fr; }
+  .offer, .offer:first-child { padding: 26px 20px; border-left: 0; border-top: 1px solid var(--line); }
+  .offer:nth-child(even) { border-left: 1px solid var(--line); }
   .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
   .hero-card { max-width: 420px; }
   .split { grid-template-columns: 1fr; gap: 28px; }
@@ -137,6 +152,9 @@ footer.site a:hover { color: #fff; text-decoration: underline; }
   .hero-card { display: none; }
   section { padding: 56px 0; }
   .grid3, .grid2, .steps, .trust { grid-template-columns: 1fr; }
+  .offers .wrap { grid-template-columns: 1fr; padding: 0; }
+  .offer, .offer:first-child, .offer:nth-child(even) { border-left: 0; padding: 22px; }
+  .offer:first-child { border-top: 0; }
   .cta-row .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
