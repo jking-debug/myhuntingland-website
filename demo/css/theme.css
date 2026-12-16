@@ -72,9 +72,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); bo
 .cb-launch { background: var(--forest-d) !important; border-radius: 8px !important; }
 
 
-/* marketplace tops: same fence-at-dusk photo as the home page, background only (no size or spacing change) */
-.hero, .dh-hero {
+/* marketplace tops: the home page fence photo, fitted to the title band only (stops where the search box starts). Background only, no size or spacing change. */
+.hero::before, .dh-hero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--band, 0px); z-index: 0; pointer-events: none;
   background-color: var(--forest-d);
-  background-image: linear-gradient(90deg, rgba(16,26,19,.90) 0%, rgba(16,26,19,.74) 50%, rgba(16,26,19,.45) 100%), url("/assets/photos/hero-fence-dusk.jpg");
-  background-size: cover, cover; background-position: center, center 60%; background-repeat: no-repeat;
+  background-image: linear-gradient(90deg, rgba(16,26,19,.88) 0%, rgba(16,26,19,.66) 50%, rgba(16,26,19,.35) 100%), url("/assets/photos/hero-fence-dusk.jpg");
+  background-size: cover, cover; background-position: center, center 58%; background-repeat: no-repeat;
+  border-bottom: 2px solid var(--yellow);
 }
