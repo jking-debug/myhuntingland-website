@@ -11,7 +11,10 @@
   // send those to the signing page with the token in the address so the page can read it.
   (function () {
     var m = location.pathname.match(/^\/sign\/([0-9a-fA-F-]{36})\/?$/);
-    if (m) location.replace('/sign/?t=' + m[1].toLowerCase());
+    if (m) { location.replace('/sign/?t=' + m[1].toLowerCase()); return; }
+    // Outfitter waiver and contract links: /d/<token>
+    var d = location.pathname.match(/^\/d\/([0-9a-fA-F-]{36})\/?$/);
+    if (d) location.replace('/d/?t=' + d[1].toLowerCase());
   })();
 </script>
 <style>
