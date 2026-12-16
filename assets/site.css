@@ -159,3 +159,42 @@ footer.site a:hover { color: #fff; text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .code { font-size: 22px; letter-spacing: .04em; color: var(--forest-d); overflow-wrap: anywhere; }
+
+/* home page map */
+.mapsec { background: var(--cream); }
+.mapsec .sub { margin-bottom: 22px; }
+.hm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.hm-chips button { font: 500 15px/1 var(--sans, Inter, system-ui, sans-serif); padding: 10px 14px; border-radius: 8px; border: 1px solid #CFC5B1; background: var(--card); color: var(--forest-d); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.hm-chips button b { font-weight: 600; font-size: 13px; color: var(--brass-d); }
+.hm-chips button[aria-pressed="true"] { background: var(--forest-d); border-color: var(--forest-d); color: #FAF7F0; }
+.hm-chips button[aria-pressed="true"] b { color: var(--brass); }
+.hm-grid { align-items: start; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+.hm-map { position: relative; background: #1E3326; padding: 18px; }
+.hm-map svg { display: block; width: 100%; height: auto; }
+.hm-c { stroke: rgba(255,255,255,.55); stroke-width: .5; cursor: pointer; transition: opacity .15s; }
+.hm-c.dim { opacity: .72; cursor: default; }
+.hm-c.sel { stroke: #fff; stroke-width: 1.2; }
+.hm-n { cursor: pointer; outline: none; }
+.hm-n circle { fill: #17291E; stroke: var(--brass); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.hm-n text { fill: #fff; font-family: Inter, system-ui, sans-serif; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.hm-n:hover circle, .hm-n:focus circle, .hm-n.sel circle { fill: var(--brass); stroke: #fff; }
+.hm-tip { position: absolute; pointer-events: none; background: #FAF7F0; color: var(--ink, #1f2a22); border-radius: 8px; padding: 8px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: 14px; line-height: 1.35; max-width: 240px; }
+.hm-tip b { display: block; font-size: 15px; color: var(--forest-d); }
+.hm-side { padding: 24px 24px 22px; max-height: 620px; overflow: auto; }
+.hm-side h3 { font-size: 24px; margin: 0 0 4px; color: var(--forest-d); }
+.hm-count { margin: 0 0 14px; color: var(--ink2); font-size: 15px; }
+.hm-regs, .hm-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.hm-regs li, .hm-list li { border-bottom: 1px solid var(--line); }
+.hm-regs button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 2px; background: none; border: 0; font: 500 16px Inter, system-ui, sans-serif; color: var(--forest-d); cursor: pointer; text-align: left; }
+.hm-regs button:hover { color: var(--brass-d); }
+.hm-regs i { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.hm-regs b { margin-left: auto; font-weight: 600; color: var(--brass-d); }
+.hm-list a { display: grid; gap: 2px; padding: 12px 2px; text-decoration: none; color: inherit; }
+.hm-list a:hover strong { color: var(--brass-d); }
+.hm-list strong { font-size: 16px; color: var(--forest-d); }
+.hm-list small { color: var(--ink2); font-size: 14px; }
+.hm-k { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-d); }
+.hm-back { background: none; border: 0; padding: 0 0 10px; color: var(--forest); font: 500 14px Inter, system-ui, sans-serif; cursor: pointer; text-decoration: underline; }
+.hm-go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hm-note { margin: 14px 0 0; font-size: 14px; color: var(--ink2); }
+@media (max-width: 860px) { .hm-grid { grid-template-columns: 1fr; } .hm-side { max-height: none; } .hm-map { padding: 10px; } }
