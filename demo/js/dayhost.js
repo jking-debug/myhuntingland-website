@@ -50,7 +50,7 @@ function viewDayHosts() {
       (s[4] ? '<ul class="mg-bul">' + s[4].map(function (b) { return '<li>' + ic('check', 14) + '<span>' + b + '</span></li>'; }).join('') + '</ul>' : '') + '</div></li>';
   }).join('');
   const ex = 350 * 2, fee = Math.round(ex * PRICING.dayPct / 100), rep = Math.round(ex * PRICING.repeatPct / 100), own = Math.round(ex * PRICING.ownPct / 100);
-  return '<main id="main"><section class="mg-hero dh-host-hero"><div class="wrap"><div class="kicker">For guides, outfitters and landowners</div><h1>List your day hunts. Fill your calendar.</h1><p class="lead">Sell single-day and multi-day hunts without running a lease. Pick your dates and price, guests book and pay online, and you get paid after the hunt. No monthly fee.</p>' +
+  return '<main id="main"><section class="mg-hero dh-host-hero mg-dayhost"><div class="wrap"><div class="kicker">For guides, outfitters and landowners</div><h1>List your day hunts. Fill your calendar.</h1><p class="lead">Sell single-day and multi-day hunts without running a lease. Pick your dates and price, guests book and pay online, and you get paid after the hunt. No monthly fee.</p>' +
     '<div class="row row-wrap">' + dhBtns(true) + '</div><p class="small mg-sub">About 10 minutes from sign-up to a live listing. ' + PRICING.dayPct + '% of each hunt, taken from your payout, and nothing else.</p></div></section>' +
     '<div class="wrap">' + dhNav() + '</div>' +
     '<section class="wrap mg-how"><h2>How it works, start to finish</h2><p class="muted">Five steps. You register your property and first hunt inside your account, and we take you straight to your listing.</p><ol class="mg-steps mt16">' + steps + '</ol></section>' +

@@ -68,7 +68,7 @@ function viewAgentsPublic() {
     ['Can a property opt out?', 'Yes. Each property chooses whether agents can send its lease. Only open leases that allow agents show in your portal.']
   ].map(function (q) { return '<details class="faq"><summary>' + q[0] + '</summary><p class="muted">' + q[1] + '</p></details>'; }).join('');
   const cta = st ? '<button type="button" class="btn btn-yellow btn-lg" data-act="go" data-id="agent-home">Open my agent portal</button>' : '<button type="button" class="btn btn-yellow btn-lg" data-act="ag-apply">Apply as an agent</button>';
-  return '<main id="main"><section class="mg-hero"><div class="wrap"><div class="kicker">For lease agents and hunting lease brokers</div><h1>Put hunters on leases. Get paid every season.</h1>' +
+  return '<main id="main"><section class="mg-hero mg-agents"><div class="wrap"><div class="kicker">For lease agents and hunting lease brokers</div><h1>Put hunters on leases. Get paid every season.</h1>' +
     '<p class="lead">Send hunters open leases from properties on MyHuntingLand. When their dues are paid, you earn ' + pctTxt(AG_FIRST()) + ' of the first season and ' + pctTxt(AG_RENEW()) + ' of every renewal.</p>' +
     '<div class="row row-wrap">' + cta + '</div><p class="small mg-sub">Free to join. Agents are approved by MyHuntingLand.</p></div></section>' +
     '<section class="wrap mg-how"><h2>How it works</h2><ol class="mg-steps mt16">' + steps + '</ol></section>' +

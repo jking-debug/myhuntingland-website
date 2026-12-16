@@ -84,3 +84,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); bo
 .hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.35), rgba(16,26,19,.1)), url("/assets/photos/banner-buck.jpg"); background-size: cover, cover; background-position: center, right center; }
 .dh-hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.88) 0%, rgba(16,26,19,.66) 50%, rgba(16,26,19,.35) 100%), url("/assets/photos/banner-waterfowl.jpg"); background-position: center, center 38%; }
 @media (max-width: 700px) { .hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.82), rgba(16,26,19,.6)), url("/assets/photos/banner-buck.jpg"); } .dh-hero::before { background-image: linear-gradient(90deg, rgba(16,26,19,.72), rgba(16,26,19,.45)), url("/assets/photos/banner-waterfowl.jpg"); background-position: center, 60% 38%; } }
+
+/* register / list pages: a photo behind the whole title block, different on each page. Background only. */
+.mg-hero { position: relative; overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.mg-owner  { background-image: linear-gradient(90deg, rgba(16,26,19,.9) 0%, rgba(16,26,19,.7) 55%, rgba(16,26,19,.4) 100%), url("/assets/photos/ranch-road-gate.jpg"); }
+.mg-fill   { background-image: linear-gradient(90deg, rgba(16,26,19,.9) 0%, rgba(16,26,19,.7) 55%, rgba(16,26,19,.4) 100%), url("/assets/photos/ranch-fence-sunrise.jpg"); background-position: center, center 60%; }
+.mg-agents { background-image: linear-gradient(90deg, rgba(16,26,19,.9) 0%, rgba(16,26,19,.7) 55%, rgba(16,26,19,.4) 100%), url("/assets/photos/whitetail-buck.jpg"); background-position: center, center 40%; }
+.mg-dayhost { background-image: linear-gradient(90deg, rgba(16,26,19,.9) 0%, rgba(16,26,19,.7) 55%, rgba(16,26,19,.4) 100%), url("/assets/photos/banner-doe.jpg"); background-position: center, center 45%; }
+.mg-hero .wrap { position: relative; z-index: 1; }
