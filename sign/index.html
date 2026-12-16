@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<!-- This page is opened from a guest's private email link. Keep it out of search engines, and never send the link on to other sites. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://tmgfoaqknkbssxjfdhxk.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#14573A">
+<title>Guest waiver | myhuntingland.com</title>
+<link rel="icon" type="image/png" href="/sign/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sign/sign.css">
+</head>
+<body>
+<main class="page">
+  <img class="logo" src="/sign/logo.png" alt="myhuntingland.com" width="220" height="125">
+
+  <section id="loading" class="card"><p class="muted">Loading your waiver...</p></section>
+
+  <section id="invalid" class="card" hidden>
+    <h1>This link is not valid</h1>
+    <p class="muted">The waiver link may have been copied wrong. Open it again from your email, or ask the hunter who invited you to check your email address.</p>
+  </section>
+
+  <section id="error" class="card" hidden>
+    <h1>We could not load the waiver</h1>
+    <p class="muted">Check your internet connection and try again.</p>
+    <button type="button" class="btn" id="retry">Try again</button>
+  </section>
+
+  <section id="waiver" hidden>
+    <p class="eyebrow">Guest waiver</p>
+    <h1 id="title"></h1>
+    <p id="intro" class="lead"></p>
+
+    <div class="card" id="docTextCard" hidden>
+      <h2>The ranch's waiver</h2>
+      <div id="docText" class="doctext"></div>
+    </div>
+
+    <div class="card" id="docUrlCard" hidden>
+      <h2>The ranch's waiver document</h2>
+      <p class="muted">Open and read the ranch's document before you sign.</p>
+      <a id="docUrl" class="btn" target="_blank" rel="noopener noreferrer">Open the waiver document</a>
+      <p class="print-only small" id="docUrlPrint"></p>
+    </div>
+
+    <form class="card" id="signForm" novalidate>
+      <h2>Sign</h2>
+      <label class="check"><input type="checkbox" id="agree"> <span>I have read the ranch's waiver and I agree to it.</span></label>
+      <label class="f" for="typed">Type your full name to sign</label>
+      <input type="text" id="typed" autocomplete="name" autocapitalize="words" placeholder="First and last name" maxlength="120">
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="signBtn">Sign the waiver</button>
+      <p class="xs muted">Typing your name and pressing Sign counts as your signature on this waiver. No account is needed.</p>
+    </form>
+
+    <div class="card done" id="signedCard" hidden>
+      <h2 id="signedTitle">Signed. Thank you.</h2>
+      <p id="signedLine"></p>
+      <p class="muted no-print">Nothing more to do. Keep a copy for yourself:</p>
+      <button type="button" class="btn no-print" id="printBtn">Print or save a copy</button>
+    </div>
+
+    <p class="xs muted foot">The waiver is the ranch's own document. MyHuntingLand only delivers it and keeps the signed record.</p>
+  </section>
+</main>
+<script src="/sign/sign.js"></script>
+</body>
+</html>

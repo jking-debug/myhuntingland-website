@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Page not found | myhuntingland.com</title>
+<script>
+  // GitHub Pages has no server routes. Guest waiver emails link to /sign/<token>;
+  // send those to the signing page with the token in the address so the page can read it.
+  (function () {
+    var m = location.pathname.match(/^\/sign\/([0-9a-fA-F-]{36})\/?$/);
+    if (m) location.replace('/sign/?t=' + m[1].toLowerCase());
+  })();
+</script>
+<style>
+  body { margin: 0; background: #F6F2E7; color: #14231A; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 64px 20px; text-align: center; }
+  h1 { font-size: 26px; margin: 0 0 10px; color: #143626; }
+  p { color: #5A6B5F; }
+  a { display: inline-block; margin-top: 12px; background: #1F4D36; color: #fff; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>That page is not on myhuntingland.com.</p>
+  <a href="/">Go to myhuntingland.com</a>
+</main>
+</body>
+</html>
