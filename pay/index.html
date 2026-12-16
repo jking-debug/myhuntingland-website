@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<!-- Opened from a hunter's private pay link (email or text). Keep it out of search engines and never pass the link on. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://tmgfoaqknkbssxjfdhxk.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#14573A">
+<title>Pay for your hunt | myhuntingland.com</title>
+<link rel="icon" type="image/png" href="/sign/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sign/sign.css">
+<link rel="stylesheet" href="/pay/pay.css">
+</head>
+<body>
+<main class="page">
+  <img class="logo" src="/sign/logo.png" alt="myhuntingland.com" width="220" height="125">
+
+  <section id="loading" class="card"><p class="muted">Loading your booking...</p></section>
+
+  <section id="invalid" class="card" hidden>
+    <h1>This pay link is not valid</h1>
+    <p class="muted">The link may have been copied wrong. Open it again from your email or text, or ask your outfitter to send it again.</p>
+  </section>
+
+  <section id="error" class="card" hidden>
+    <h1>We could not load your booking</h1>
+    <p class="muted">Check your internet connection and try again.</p>
+    <button type="button" class="btn" id="retry">Try again</button>
+  </section>
+
+  <section id="pay" class="stack" hidden>
+    <div class="card warn" id="testBanner" hidden><strong>TEST MODE.</strong> No card is charged and no money moves. Paying records a test payment so the booking can be tried end to end.</div>
+
+    <div>
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="title"></h1>
+      <p class="lead muted" id="sub"></p>
+    </div>
+
+    <div class="card">
+      <p class="strong" id="dates"></p>
+      <p class="muted small" id="party"></p>
+    </div>
+
+    <div class="card" id="receiptCard">
+      <h2>Your receipt</h2>
+      <table class="receipt" id="lines"></table>
+      <table class="receipt totals" id="totals"></table>
+      <p class="xs muted" id="harvestPossible" hidden></p>
+      <p class="xs muted" id="terms" hidden></p>
+    </div>
+
+    <div class="card amount">
+      <div class="row"><span class="strong" id="amountLabel">Pay now</span><span class="big" id="amount"></span></div>
+      <p class="muted small" id="when" hidden></p>
+      <p class="muted small" id="kindNote" hidden></p>
+    </div>
+
+    <div class="card" id="policyCard" hidden>
+      <h2 id="policyTitle">Policy</h2>
+      <p class="small pre" id="policy"></p>
+    </div>
+
+    <div id="payArea">
+      <p class="err" id="err" role="alert"></p>
+      <button type="button" class="btn btn-primary btn-block" id="payBtn"></button>
+    </div>
+    <div class="card" id="notLive" hidden><p class="muted">Card payments are not switched on yet. <span id="notLiveOutfit"></span> will tell you how to pay.</p></div>
+    <div class="card done" id="paidCard" hidden><h2 id="paidTitle"></h2><p id="paidLine"></p></div>
+    <div class="card warn" id="closedCard" hidden><p id="closedLine"></p></div>
+
+    <p class="xs muted foot">MyHuntingLand delivers your outfitter's booking and keeps the record. Questions about the hunt go to your outfitter.</p>
+  </section>
+</main>
+<script src="/pay/pay.js"></script>
+</body>
+</html>

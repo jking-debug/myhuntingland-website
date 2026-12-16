@@ -1,0 +1,14 @@
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.strong { font-weight: 700; }
+.warn { background: #FBEBC1; border-color: #EBD38A; color: #5B4300; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.big { font-size: 28px; font-weight: 800; color: var(--forest-d); white-space: nowrap; }
+.amount { border-color: #B9D7BE; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+table.receipt { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.receipt td { padding: 7px 0; border-bottom: 1px solid #EDE6D6; vertical-align: top; }
+table.receipt td.amt { text-align: right; white-space: nowrap; padding-left: 12px; }
+table.receipt.totals td { border-bottom: 0; padding: 5px 0; }
+table.receipt.totals tr.total td { font-weight: 800; color: var(--forest-d); padding-top: 10px; }
+#paidCard h2 { color: var(--forest-d); }
+@media (max-width: 380px) { .big { font-size: 24px; } }
