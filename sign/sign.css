@@ -1,20 +1,21 @@
-:root { --ink: #14231A; --muted: #5A6B5F; --forest: #1F4D36; --forest2: #2C6A4A; --forest-d: #143626;
-  --sand: #F5F0E6; --cream: #F6F2E7; --line: #E2DCCE; --yellow: #F2B632; --red: #A83A29; --green-l: #DDEEDD; }
+:root { --ink: #151A16; --muted: #6E6C60; --forest: #24402F; --forest2: #3D6248; --forest-d: #17291E;
+  --sand: #EBE4D3; --cream: #F3EEE3; --line: #E2DACA; --yellow: #B5893F; --red: #8E3B26; --green-l: #E2EADF;
+  --serif: 'Source Serif 4', Georgia, serif; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 .page { max-width: 600px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
 .logo { display: block; width: 220px; height: auto; margin: 4px auto 8px; }
-h1 { font-size: 28px; line-height: 1.2; font-weight: 800; margin: 0 0 10px; color: var(--forest-d); }
-h2 { font-size: 19px; font-weight: 700; margin: 0 0 10px; }
+h1 { font-family: var(--serif); font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px; color: var(--forest-d); }
+h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin: 0 0 10px; color: var(--forest-d); }
 p { margin: 0 0 10px; }
-.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--forest2); margin-bottom: 6px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); margin-bottom: 6px; }
 .lead { font-size: 17px; }
 .muted { color: var(--muted); } .small { font-size: 15px; } .xs { font-size: 14px; }
 #waiver { display: flex; flex-direction: column; gap: 16px; }
 #waiver[hidden], [hidden] { display: none !important; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: 0 1px 2px rgba(20,35,26,.05), 0 6px 18px rgba(20,35,26,.06); }
+.card { background: #FDFBF7; border: 1px solid var(--line); border-radius: 10px; padding: 22px; box-shadow: 0 1px 2px rgba(35,30,20,.04); }
 .doctext { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; max-height: 60vh; overflow-y: auto; padding-right: 4px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 8px; border: 1px solid #CFC6B2; background: #FDFBF7; color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .btn:hover { background: var(--sand); }
 .btn-primary { background: var(--forest); border-color: var(--forest); color: #fff; }
 .btn-primary:hover { background: var(--forest2); }
@@ -23,8 +24,8 @@ p { margin: 0 0 10px; }
 .check { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; margin: 4px 0 18px; cursor: pointer; }
 .check input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--forest); flex: none; }
 label.f { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
-input[type=text] { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border: 1px solid #CFC7B5; border-radius: 10px; background: #fff; color: var(--ink); }
-input[type=text]:focus, .btn:focus-visible, .check input:focus-visible { outline: 3px solid #E8A200; outline-offset: 2px; }
+input[type=text] { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border: 1px solid #D6CDB9; border-radius: 8px; background: #FDFBF7; color: var(--ink); }
+input[type=text]:focus, .btn:focus-visible, .check input:focus-visible { outline: 3px solid #B5893F; outline-offset: 2px; }
 .err { color: var(--red); font-weight: 600; min-height: 0; margin: 10px 0; }
 .err:empty { display: none; }
 .done { background: var(--green-l); border-color: #B9D7BE; }
