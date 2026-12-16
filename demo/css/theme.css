@@ -71,3 +71,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--yellow); bo
 /* chatbot launcher */
 .cb-launch { background: var(--forest-d) !important; border-radius: 8px !important; }
 
+
+/* marketplace tops: same fence-at-dusk photo as the home page, background only (no size or spacing change) */
+.hero, .dh-hero {
+  background-color: var(--forest-d);
+  background-image: linear-gradient(90deg, rgba(16,26,19,.90) 0%, rgba(16,26,19,.74) 50%, rgba(16,26,19,.45) 100%), url("/assets/photos/hero-fence-dusk.jpg");
+  background-size: cover, cover; background-position: center, center 60%; background-repeat: no-repeat;
+}
