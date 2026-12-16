@@ -91,7 +91,7 @@ details { background: transparent; border: 0; border-top: 1px solid var(--line);
 details:last-of-type { border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; font-family: var(--serif); font-size: 20px; font-weight: 600; padding: 20px 0; color: var(--forest-d); }
 details p { margin: 0 0 16px; color: var(--ink2); }
-.band { position: relative; background: var(--forest-d) url("/assets/photos/banner-waterfowl.jpg") center/cover no-repeat; color: #EFE9DC; text-align: center; padding: 104px 0; }
+.band { position: relative; background: var(--forest-d) url("/assets/photos/ranch-fence-sunrise.jpg") center/cover no-repeat; color: #EFE9DC; text-align: center; padding: 104px 0; }
 .band::before { content: ""; position: absolute; inset: 0; background: rgba(16,26,19,.78); }
 .band .wrap { position: relative; }
 .band h2 { color: var(--white); }
