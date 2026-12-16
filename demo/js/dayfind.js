@@ -42,6 +42,7 @@ function spotsLeft(l, date) {
   function passes(l, skipDate) {
     const f = A.S.fd;
     if (f.counties.length && f.counties.indexOf(countyOf(l)) < 0) return false;
+    if ((f.regions || []).length && f.regions.indexOf(REGION_OF[countyOf(l)]) < 0) return false; /* a region picked on the map or in the Region list narrows the list too */
     if (f.species.length && !f.species.some(function (x) { return l.species.indexOf(x) >= 0; })) return false;
     if (f.exo && !(l.exotics || []).length) return false;
     if ((f.exoList || []).length && !exoMatch(f.exoList, l.exotics)) return false;
@@ -57,6 +58,11 @@ function spotsLeft(l, date) {
     const f = A.S.fd;
     return futureDates(l).filter(function (d) { return (!f.from || d >= f.from) && (!f.to || d <= f.to) && spotsLeft(l, d) >= f.hunters; });
   }
+  /* Day hunts matching every filter except where: the map's number circles count these, so they always add up to the list. */
+  A.dhMatchAnywhere = function () {
+    const f = A.S.fd, c = f.counties, r = f.regions; f.counties = []; f.regions = [];
+    try { return pool().filter(function (l) { return passes(l, false); }); } finally { f.counties = c; f.regions = r; }
+  };
   function results() {
     const f = A.S.fd, L = pool().filter(function (l) { return passes(l, false); });
     L.sort(function (a, b) {
@@ -177,7 +183,7 @@ function spotsLeft(l, date) {
   function resultsHtml() {
     const f = A.S.fd, L = results(), P = pool(), counties = {};
     L.forEach(function (l) { counties[countyOf(l)] = 1; });
-    return '<section class="wrap dh-results" id="dhResults"><div class="results-head"><div class="grow"><h2 style="font-size:24px" id="count">' + L.length + ' day hunt' + (L.length === 1 ? '' : 's') + ' open in ' + (f.counties.length ? countyLabel() : 'Texas') + '</h2>' +
+    return '<section class="wrap dh-results" id="dhResults"><div class="results-head"><div class="grow"><h2 style="font-size:24px" id="count">' + L.length + ' day hunt' + (L.length === 1 ? '' : 's') + ' open in ' + (f.counties.length ? countyLabel() : (f.regions || []).length ? f.regions.map(function (r) { return REGION_BY[r].name; }).join(', ') : 'Texas') + '</h2>' +
       '<div class="muted small">' + L.length + ' of ' + P.length + ' offerings' + (L.length ? ' across ' + Object.keys(counties).length + ' count' + (Object.keys(counties).length === 1 ? 'y' : 'ies') : '') + '. Sample data.</div></div>' +
       '<label class="sr" for="dhSort">Sort</label><select id="dhSort" data-chg="dh-sort" style="width:auto">' + [['soon', 'Soonest date'], ['price', 'Price, low to high'], ['size', 'Largest group']].map(function (o) { return '<option value="' + o[0] + '"' + (f.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
       chipsHtml() + featNote(L) +

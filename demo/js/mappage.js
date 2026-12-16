@@ -6,7 +6,12 @@
     _r(top);
     const n = document.getElementById('mpList'); if (n && y && !top) n.scrollTop = y;
   };
-  const hot = function (id, on) { document.querySelectorAll('.lpin').forEach(function (g) { g.classList.toggle('hot', on && g.dataset.id === String(id)); if (on && g.dataset.id === String(id)) g.parentNode.appendChild(g); }); };
-  document.addEventListener('mouseover', function (e) { const c = e.target.closest && e.target.closest('.mp-cards .lcard'); if (c) hot(c.id.replace('card-', ''), true); });
+  /* a card you point at lights up its pin, or the numbered circle its pin is gathered into; a circle you point at lights up its cards */
+  const hot = function (id, on) { if (A.markPin) A.markPin(on ? id : ''); };
+  const cards = function (ids) { document.querySelectorAll('.mp-cards .lcard.hot').forEach(function (c) { c.classList.remove('hot'); }); (ids || []).forEach(function (id) { const c = document.getElementById('card-' + id); if (c) c.classList.add('hot'); }); };
+  document.addEventListener('mouseover', function (e) {
+    const c = e.target.closest && e.target.closest('.mp-cards .lcard'); if (c) hot(c.id.replace('card-', ''), true);
+    const g = e.target.closest && e.target.closest('.lclus, .lpin'); cards(g ? (g.dataset.ids || g.dataset.id).split(',') : null);
+  });
   document.addEventListener('mouseout', function (e) { const c = e.target.closest && e.target.closest('.mp-cards .lcard'); if (c) hot('', false); });
 })();

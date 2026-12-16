@@ -2016,3 +2016,38 @@ input[type=password]:focus { outline: none; border-color: var(--forest, #1f4d36)
 .rg-pick button:hover { background: #EEE2C8; }
 .rg-pick button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
 .rg-checks .check input { accent-color: var(--forest); }
+/* ---------- Map interaction polish (Dec 16): touch, number circles, highlight, clusters ---------- */
+/* Phones: one finger scrolls the page, two fingers move and zoom the map (handled in mapzoom.js). With Drag to select on, one finger paints. */
+svg.txmap { touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+svg.txmap.tool-pick { touch-action: none; }
+.txmap.tool-pan { cursor: grab; } .txmap.tool-pan:active { cursor: grabbing; }
+/* number circles: clickable, light up with their county, show when picked */
+.stbadge { cursor: pointer; }
+.stbadge circle { transition: fill .12s, stroke .12s; }
+.stbadge.hl circle, .stbadge:hover circle { fill: #0b2e1f; stroke: #fff; }
+.stbadge.on circle { fill: var(--yellow); stroke: #0f3f2a; }
+.stbadge.on text { fill: #14281e; }
+.stbadge.dim { opacity: .35; cursor: default; }
+.stbadge:focus { outline: none; } .stbadge:focus-visible circle { stroke: #fff; stroke-width: 4px; }
+.cty.bhl, .cty.rgl.bhl { fill: var(--rc, #fff) !important; filter: brightness(1.18); }
+.bhl-ring { fill: none; stroke: #fff; stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; }
+.stlead { pointer-events: none; }
+/* keyboard focus on a county or region shows its border */
+.txmap .cty:focus-visible { stroke: #fff !important; stroke-width: 3px !important; outline: none; }
+/* while a pinch or scroll-zoom is running, names fade (they are re-fitted when it settles) */
+.txmap.zooming .clab { opacity: 0; transition: none; }
+/* Map page: pins that would overlap are gathered into a numbered circle */
+.lclus { cursor: pointer; }
+.lclus .lc-ring { fill: rgba(242,177,52,.28); stroke: none; }
+.lclus .lc-dot { fill: #14281e; stroke: #F2B134; }
+.lclus .lc-t { fill: #fff; font-weight: 800; font-family: Figtree, Arial, sans-serif; }
+.lclus:hover .lc-dot, .lclus.hot .lc-dot { fill: #F2B134; stroke: #14281e; } .lclus:hover .lc-t, .lclus.hot .lc-t { fill: #14281e; }
+.lclus.hot .lc-ring, .lclus:hover .lc-ring { fill: rgba(242,177,52,.45); }
+.lclus:focus { outline: none; } .lclus:focus-visible .lc-dot { stroke: #fff; stroke-width: 4px; }
+.mp-cards .lcard.hot { box-shadow: 0 0 0 3px #F2B134; }
+/* "use two fingers" note on phones */
+.map2f { position: fixed; z-index: 95; transform: translate(-50%, -50%); background: rgba(10,34,22,.88); color: #fff; font-weight: 700; font-size: 16px; padding: 10px 16px; border-radius: 12px; pointer-events: none; opacity: 0; transition: opacity .2s; text-align: center; max-width: 80vw; }
+.map2f.show { opacity: 1; }
+.mtbtn.mtfit { font-size: 14px; }
+.rgtip { white-space: normal; }
+@media (max-width: 480px) { .maptools .mt-long { display: none; } }

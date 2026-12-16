@@ -45,8 +45,18 @@ function curF() { return A.route === 'market-dayhunts' ? A.S.fd : A.S.f; }
 function driveOf(l) { return l.drive != null && l.drive !== '' ? +l.drive : 3 + ((+l.id || 1) * 5) % 19; }
 function driveTxt(l) { const d = driveOf(l); return d ? d + ' mi from ' + l.town : 'In town'; }
 function countyOf(l) { return (TOWNS[l.town] || {}).county || ''; }
+/* Open listings per county for the map's number circles, the County list and the Region list.
+   They follow every filter except where (county, region, town), so a circle's number is exactly what the list shows once you pick that county. */
+function mapListings() {
+  const f = curF();
+  if (f === A.S.fd && typeof A.dhMatchAnywhere === 'function') return A.dhMatchAnywhere();
+  if (f !== A.S.f || typeof filtered !== 'function') return allListings().filter(function (l) { return A.listingOpen(l) > 0 && termIs(l, f.term); });
+  const keep = { counties: f.counties, regions: f.regions, region: f.region, town: f.town };
+  f.counties = []; f.regions = []; f.region = 'All'; f.town = 'All';
+  try { return filtered(); } finally { f.counties = keep.counties; f.regions = keep.regions; f.region = keep.region; f.town = keep.town; }
+}
 function countyCounts() {
-  const c = {}; allListings().forEach(function (l) { if (A.listingOpen(l) > 0 && termIs(l, curF().term)) { const k = countyOf(l); if (k) c[k] = (c[k] || 0) + 1; } }); return c;
+  const c = {}; mapListings().forEach(function (l) { const k = countyOf(l); if (k) c[k] = (c[k] || 0) + 1; }); return c;
 }
 function countyLabel() {
   const k = curF().counties;
@@ -63,29 +73,41 @@ function txBox(n) {
 const COUNTY_K = 1.3;
 function texasMapHtml(compact, extra, page) {
   const f = curF(), C = countyCounts(), sel = f.counties, v = mapView(), u = v.w / 800, k = 1 / u, tool = f.mapTool || 'pan';
+  const inView = function (c) { return c[0] >= v.x - 10 && c[0] <= v.x + v.w + 10 && c[1] >= v.y - 10 && c[1] <= v.y + v.h + 10; };
+  const coarse = A.coarse(), rgTab = {}, RN = regionCounts();
   const paths = Object.keys(TX_PATHS).map(function (n) {
     const on = sel.indexOf(n) >= 0, c = C[n] || 0;
     const rg = regionOfCounty(n), focus = f.region && f.region !== 'All' ? f.region : '', rsel = fRegions(f), dim = rsel.length && (!rg || rsel.indexOf(rg.id) < 0);
     /* Zoomed out, the map works by region: hover lights up the whole region and a click zooms into it. Counties open up once the map is zoomed in some, or inside the region you picked. */
     const rl = rg && k < COUNTY_K && rg.id !== focus, cls = 'cty' + (on ? ' on' : '') + (c ? ' live' : '') + (dim ? ' dim' : '') + (rl ? ' rgl' : '') + '"' + (rg ? ' style="--rc:' + rg.color + '" data-rg="' + rg.id + '"' : '');
-    if (rl) return '<path class="' + cls + ' d="' + TX_PATHS[n] + '" data-act="region-focus" data-id="' + rg.id + '" data-cid="' + esc(n) + '" role="button" tabindex="0" aria-label="' + esc(rg.name) + ' region. Click to zoom in and choose counties."></path>';
-    return '<path class="' + cls + ' d="' + TX_PATHS[n] + '" data-act="county-toggle" data-id="' + esc(n) + '" role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + esc(n) + ' County, ' + (c ? c + ' open ' + TERM_META[f.term].noun : 'none yet') + '"><title>' + esc(n) + ' County' + (c ? ': ' + c + ' open' : '') + '</title></path>';
+    /* Keyboard: one Tab stop per region when zoomed out; zoomed in, a Tab stop for each county in view that has listings or is picked (the County list covers the rest). Enter or Space picks. */
+    if (rl) { const first = !rgTab[rg.id]; rgTab[rg.id] = 1; return '<path class="' + cls + ' d="' + TX_PATHS[n] + '" data-act="region-focus" data-id="' + rg.id + '" data-cid="' + esc(n) + '" role="button" tabindex="' + (first ? 0 : -1) + '" aria-label="' + esc(rg.name) + ' region' + (RN[rg.id] ? ', ' + RN[rg.id] + ' open' : '') + '. ' + (coarse ? 'Tap' : 'Click') + ' to zoom in and choose counties."></path>'; }
+    const tab = (on || c) && TX_CENTERS[n] && inView(TX_CENTERS[n]) && !dim;
+    return '<path class="' + cls + ' d="' + TX_PATHS[n] + '" data-act="county-toggle" data-id="' + esc(n) + '" role="button" tabindex="' + (tab ? 0 : -1) + '" aria-pressed="' + on + '" aria-label="' + esc(n) + ' County, ' + (c ? c + ' open ' + TERM_META[f.term].noun : 'none yet') + '"></path>';
   }).join('');
-  const inView = function (c) { return c[0] >= v.x - 10 && c[0] <= v.x + v.w + 10 && c[1] >= v.y - 10 && c[1] <= v.y + v.h + 10; };
-  const badges = page ? '' : Object.keys(C).map(function (n) { const c = TX_CENTERS[n]; return c ? '<g class="stbadge" data-c="' + esc(n) + '" pointer-events="none"><circle data-cx="' + c[0] + '" data-cy="' + c[1] + '" cx="' + c[0] + '" cy="' + c[1] + '" r="8"/><text data-cx="' + c[0] + '" data-cy="' + c[1] + '" x="' + c[0] + '" y="' + c[1] + '" text-anchor="middle">' + C[n] + '</text></g>' : ''; }).join('');
+  /* Number circles: how many open listings match your other filters in that county. Point at one to light up its county; click or tap it to pick that county (the list then shows exactly that many). */
+  const rsel0 = fRegions(f), noun1 = TERM_META[f.term].noun;
+  const badges = page ? '' : Object.keys(C).sort(function (a, b) { return C[a] - C[b]; }).map(function (n) {
+    const c = TX_CENTERS[n]; if (!c) return ''; const on = sel.indexOf(n) >= 0, out = rsel0.length && !inRegions(f, n);
+    return '<g class="stbadge' + (on ? ' on' : '') + (out ? ' dim' : '') + '" data-c="' + esc(n) + '" data-act="county-badge" data-id="' + esc(n) + '" role="button" tabindex="' + (out ? -1 : 0) + '" aria-pressed="' + on + '" aria-label="' + esc(n) + ' County, ' + C[n] + ' open ' + (C[n] === 1 ? noun1.replace(/s$/, '') : noun1) + '. ' + (on ? 'Selected. Activate to remove.' : 'Activate to show them.') + '"><circle class="sb-hit" data-cx="' + c[0] + '" data-cy="' + c[1] + '" cx="' + c[0] + '" cy="' + c[1] + '" r="8"/><text data-cx="' + c[0] + '" data-cy="' + c[1] + '" x="' + c[0] + '" y="' + c[1] + '" text-anchor="middle" pointer-events="none">' + C[n] + '</text></g>';
+  }).join('');
   /* Label and badge sizes are set in screen pixels after the map is drawn (txFix in mapzoom.js), because the map is drawn at a different size than its 800-unit canvas. */
   const labels = k >= COUNTY_K ? Object.keys(TX_CENTERS).filter(function (n) { return inView(TX_CENTERS[n]) && !C[n] && txBox(n); }).map(function (n) { const c = TX_CENTERS[n], b = txBox(n); return '<text class="clab" data-c="' + esc(n) + '" data-cx="' + c[0] + '" data-cy="' + c[1] + '" x="' + c[0] + '" y="' + c[1] + '" text-anchor="middle" pointer-events="none">' + esc(n) + '</text>'; }).join('') : '';
   const labelsLive = k >= COUNTY_K ? Object.keys(C).filter(function (n) { return inRegions(f, n); }).map(function (n) { const c = TX_CENTERS[n]; return c && inView(c) ? '<text class="clab live" data-live="1" data-c="' + esc(n) + '" data-cx="' + c[0] + '" data-cy="' + c[1] + '" x="' + c[0] + '" y="' + c[1] + '" text-anchor="middle" pointer-events="none">' + esc(n) + '</text>' : ''; }).join('') : '';
   const live = Object.keys(C).filter(function (n) { return inRegions(f, n); }).sort(function (a, b) { return C[b] - C[a] || (a < b ? -1 : 1); });
   const tb = function (id, label, icn) { return '<button type="button" class="mtbtn" data-act="map-tool" data-id="' + id + '" aria-pressed="' + (tool === id) + '">' + ic(icn, 15) + ' ' + label + '</button>'; };
-  const hint = '<div class="small smap-sub maphint">' + (k < COUNTY_K && !(f.region && f.region !== 'All') ? 'Click a region to zoom into it, or scroll to zoom in. Click and drag to move the map. Once you are in close, click a county to select it.' : 'Click and drag to move the map. Click a county to select it, or turn on Drag to select to paint several at once. Hold Shift and drag to draw a box.') + '</div>';
-  if (page) return '<div class="txwrap pagemap"><div class="maptools" role="toolbar" aria-label="Map tools">' + tb('pick', 'Drag to select', 'target') + '<span class="mtsp"></span><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="out" aria-label="Zoom out">−</button><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="in" aria-label="Zoom in">+</button><button type="button" class="mtbtn mtclear" data-act="map-reset" title="Clear selected counties and reset the zoom">' + ic('x', 14) + ' Clear map' + (sel.length ? ' (' + sel.length + ')' : '') + '</button></div>' +
+  const zoomedOut = k < COUNTY_K && !(f.region && f.region !== 'All');
+  const hint = '<div class="small smap-sub maphint">' + (coarse
+    ? (zoomedOut ? 'Tap a region to zoom into it, or a number to see those listings. Pinch with two fingers to zoom; one finger scrolls the page.' : 'Tap a county or a number to pick it. Use two fingers to move or zoom the map; one finger scrolls the page.')
+    : (zoomedOut ? 'Click a region to zoom into it, or a number to see those listings. Scroll over the map to zoom, drag to move it.' : 'Click a county or a number to pick it. Drag to move the map, scroll to zoom. Turn on Drag to select to paint several counties, or hold Shift and drag a box.')) + '</div>';
+  const fit = v.w < 799 ? '<button type="button" class="mtbtn mtfit" data-act="map-zoom" data-id="reset" title="Zoom out to all of Texas (keeps your picks)" aria-label="Zoom out to all of Texas"><span class="mt-long">All of </span>Texas</button>' : '';
+  if (page) return '<div class="txwrap pagemap"><div class="maptools" role="toolbar" aria-label="Map tools">' + tb('pick', 'Drag to select', 'target') + '<span class="mtsp"></span><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="out" aria-label="Zoom out">−</button><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="in" aria-label="Zoom in">+</button>' + fit + '<button type="button" class="mtbtn mtclear" data-act="map-reset" title="Clear selected counties and reset the zoom">' + ic('x', 14) + ' Clear<span class="mt-long"> map</span>' + (sel.length ? ' (' + sel.length + ')' : '') + '</button></div>' +
     '<svg class="txmap tool-' + tool + '" viewBox="' + v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1) + '" role="group" aria-label="Map of Texas with open leases. Click a price to see the lease, drag to move, scroll to zoom.">' + '<path class="txout" d="' + TX_OUTLINE + '"/>' + paths + labels + labelsLive + '<g id="lpins">' + pinsSvg(page.L) + '</g></svg><div id="mpPop" class="mp-pop-wrap">' + popHtml(page.L) + '</div></div>';
   return '<div class="smap" role="group" aria-label="Choose Texas counties"><div class="smap-head"><div></div>' +
     '<div class="row row-wrap">' +
     '<button type="button" class="btn btn-sm smap-clear" data-act="map-mode" data-id="us">View all states</button></div></div>' +
     '<div class="smap-body"><div class="txwrap"><div class="maptools" role="toolbar" aria-label="Map tools">' +
-    tb('pick', 'Drag to select', 'target') + '<span class="mtsp"></span><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="out" aria-label="Zoom out">−</button><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="in" aria-label="Zoom in">+</button><button type="button" class="mtbtn mtclear" data-act="map-reset" title="Clear selected counties and reset the zoom">' + ic('x', 14) + ' Clear map' + (sel.length ? ' (' + sel.length + ')' : '') + '</button></div>' +
+    tb('pick', 'Drag to select', 'target') + '<span class="mtsp"></span><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="out" aria-label="Zoom out">−</button><button type="button" class="mtbtn mtz" data-act="map-zoom" data-id="in" aria-label="Zoom in">+</button>' + fit + '<button type="button" class="mtbtn mtclear" data-act="map-reset" title="Clear selected counties and reset the zoom">' + ic('x', 14) + ' Clear<span class="mt-long"> map</span>' + (sel.length ? ' (' + sel.length + ')' : '') + '</button></div>' +
     '<svg class="txmap tool-' + tool + '" viewBox="' + v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1) + '" role="group" aria-label="Map of Texas counties. Drag across counties to select them, scroll to zoom, or tap a single county.">' + '<path class="txout" d="' + TX_OUTLINE + '"/>' + paths + labels + badges + labelsLive + '</svg>' +
     (compact ? '' : hint) + '</div><div class="smap-side">' + (compact ? hint : '') +
     '<div class="smap-sel"><div class="small smap-sub">' + (sel.length ? sel.length + ' count' + (sel.length > 1 ? 'ies' : 'y') + ' selected' : '') + '</div>' +
@@ -138,7 +160,7 @@ A.ACT['map-zoom'] = function (t) {
 function mapSectionHtml(compact, extra) { return curF().mapMode === 'us' ? stateMapHtml() : texasMapHtml(compact, extra); }
 A.ACT['county-toggle'] = function (t) { const f = curF(), a = t.dataset.id, i = f.counties.indexOf(a); if (i < 0 && !inRegions(f, a)) { A.toast('That county is outside the region you picked.'); return; } if (i >= 0) f.counties.splice(i, 1); else f.counties.push(a); A.render(false); };
 A.ACT['counties-clear'] = function () { curF().counties = []; A.render(false); };
-A.ACT['map-reset'] = function () { const f = curF(); f.counties = []; f.mapView = A.route === 'market-map' ? fitView() : null; setRegions(f, []); f.mapTool = 'pan'; f.countyOpen = false; f.cdq = ''; A.S.selPin = null; A.render(false); A.toast('Map cleared. Showing all of Texas.'); };
+A.ACT['map-reset'] = function () { const f = curF(); f.counties = []; f.mapBig = false; f.mapView = A.route === 'market-map' ? fitView() : null; setRegions(f, []); f.mapTool = 'pan'; f.countyOpen = false; f.cdq = ''; A.S.selPin = null; A.render(false); A.toast('Map cleared. Showing all of Texas.'); };
 A.ACT['map-mode'] = function (t) { curF().mapMode = t.dataset.id; A.render(false); };
 function stateMapHtml() {
   const f = A.S.f, C = stateCounts(), sel = f.states;
@@ -589,7 +611,7 @@ function viewSearch() {
   return '<section class="hero"><div class="wrap"><div class="kicker">Texas hunting leases</div><h1>' + ({ lease: 'Find your next hunting lease in Texas', annual: 'Find your next hunting lease in Texas', seasonal: 'Lease a hunting season in Texas', day: 'Book a day hunt in Texas' })[f.term] + '</h1>' +
     '<p class="lead">' + ({ lease: 'Browse current annual and seasonal leases from property managers across Texas, then apply online.', annual: 'Browse current annual leases from property managers across Texas, then apply online.', seasonal: 'Seasonal leases give you a spot on a property for one hunting season, with a seasonal agreement and no annual commitment.', day: 'Day hunts are booked one day at a time: pick a date, pick your hunters, and go. No membership and no annual agreement.' })[f.term] + '</p>' +
     (f.mapMode === 'us' ? termPickHtml() : '') +
-    '<div class="hero-combo' + (f.mapMode === 'us' ? '' : ' tx') + '"><div class="searchbar" role="search">' + regionDropHtml('hero') +
+    '<div class="hero-combo' + (f.mapMode === 'us' ? '' : ' tx' + (A.mapIsBig && A.mapIsBig() ? ' map-big' : '')) + '"><div class="searchbar" role="search">' + regionDropHtml('hero') +
     countyDropHtml() + (f.mapMode === 'us' ? stateDropHtml() : '') +
     '<div><label for="hpriceMin">' + priceLabel(f.term) + '</label>' + (f.term === 'day' ? '<select id="hprice" data-f="price">' + priceOptions(f.term, false).map(function (o) { return '<option value="' + o[0] + '"' + (f.price === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' : rngHtml('price', f, 'h')) + '</div>' +
     '<div><label for="hacres">Acres</label>' + rngHtml('acres', f, 'h') + '</div>' +
@@ -772,5 +794,6 @@ A.shell.market = function () {
   return marketHeader() + body;
 };
 document.addEventListener('keydown', function (e) {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('st')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  const t = e.target; if (!(e.key === 'Enter' || e.key === ' ') || !t || !t.classList) return;
+  if (t.classList.contains('st') || t.classList.contains('cty') || t.classList.contains('stbadge') || t.classList.contains('lpin') || t.classList.contains('lclus')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
 });
