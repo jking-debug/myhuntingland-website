@@ -62,7 +62,7 @@ A.shell.market = function () {
 };
 A.footer = function () {
   return '<footer class="foot-note"><nav class="foot-links" aria-label="Footer"><button type="button" data-act="go" data-id="market-help">Help center</button><button type="button" data-act="go" data-id="market-terms">Terms</button><button type="button" data-act="go" data-id="market-privacy">Privacy</button><a href="mailto:support@myhuntingland.com">Contact</a></nav>' +
-    '<span>MyHuntingLand prototype. Properties, people, prices and artwork are fictional sample content for review. Nothing here is a live listing or a real payment.</span></footer>';
+    '<span>This is a demo of MyHuntingLand. Every property, person, price and picture here is sample content, not a real listing, and no payment is taken.</span></footer>';
 };
 
 /* clean view: hide the prototype controls (for showing the product the way customers will see it) */

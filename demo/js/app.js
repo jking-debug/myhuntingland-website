@@ -60,12 +60,12 @@ A.protobar = function () {
   const p = A.persona();
   const b = function (id, label) { const n = (id !== 'market' && A.unread) ? A.unread(id) : 0; return '<button type="button" data-act="persona" data-id="' + id + '" aria-pressed="' + (p === id) + '">' + label + (n ? ' <span class="pbcnt" aria-label="' + n + ' unread notifications">' + n + '</span>' : '') + '</button>'; };
   return '<div class="protobar" role="region" aria-label="Prototype controls">' +
-    '<span class="tag">Interactive prototype · Version 1 · sample data</span>' +
+    '<span class="tag">Demo · sample properties · <a href="/" style="color:inherit;text-decoration:underline">Back to myhuntingland.com</a></span>' +
     '<div class="seg" role="group" aria-label="Choose which experience to view">' + b('market', 'Hunter: marketplace') + b('manager', 'Lease manager') + b('member', 'Hunter: my lease') + '</div>' +
     '<span class="sp"></span><button type="button" class="pb-btn" data-act="reset">Reset demo</button></div>';
 };
 A.footer = function () {
-  return '<footer class="foot-note">MyHuntingLand prototype. Properties, people, prices and artwork are fictional sample content for review. Nothing here is a live listing or a real payment.</footer>';
+  return '<footer class="foot-note">This is a demo of MyHuntingLand. Every property, person, price and picture here is sample content, not a real listing, and no payment is taken.</footer>';
 };
 
 /* ---------- events ---------- */
