@@ -20,6 +20,9 @@
     if (j) { location.replace('/join/?c=' + encodeURIComponent(j[1])); return; }
     var g = location.pathname.match(/^\/manage\/([A-Za-z0-9-]{3,64})\/?$/);
     if (g) { location.replace('/join/?m=' + encodeURIComponent(g[1])); return; }
+    // Referral links: /r/<code>
+    var r = location.pathname.match(/^\/r\/([A-Za-z0-9]{4,16})\/?$/);
+    if (r) { location.replace('/r/?c=' + encodeURIComponent(r[1])); return; }
     // Hunt pay links: /pay/<32 hex token>
     var p = location.pathname.match(/^\/pay\/([0-9a-fA-F]{32})\/?$/);
     if (p) location.replace('/pay/?t=' + p[1].toLowerCase());
