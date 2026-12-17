@@ -8,6 +8,7 @@
       .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); });
   }
   var f = document.getElementById('nlform');
+  if (f) f.elements.email.addEventListener('input', function () { document.getElementById('nlnote').textContent = ''; });
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
     var note = document.getElementById('nlnote'), btn = f.querySelector('button');
@@ -24,7 +25,7 @@
   if (u) {
     var t = new URLSearchParams(location.search).get('t') || '';
     var out = document.getElementById('unsubnote');
-    if (!/^[0-9a-f]{32}$/.test(t)) { u.hidden = true; out.textContent = 'This unsubscribe link is not valid. Write to support@myhuntingland.com and we will remove you.'; }
+    if (!/^[0-9a-f]{32}$/.test(t)) { u.hidden = true; var intro = document.getElementById('unsubintro'); if (intro) intro.hidden = true; out.textContent = 'This unsubscribe link is not valid. Write to support@myhuntingland.com and we will remove you.'; }
     u.addEventListener('click', function () {
       u.disabled = true; out.textContent = 'One moment...';
       rpc('marketing_unsubscribe', { p_token: t })
