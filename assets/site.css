@@ -262,3 +262,4 @@ section.ad-slot { padding: 22px 0; background: var(--cream); }
 .adform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 760px) { .adv-grid, .adform .two { grid-template-columns: 1fr; } .sizes .ad.w300 { width: 100%; max-width: 300px; } }
 .sizes .ad.w728 { width: 100%; max-width: 728px; height: 90px; }
+[hidden] { display: none !important; }
