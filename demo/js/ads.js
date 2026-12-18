@@ -4,6 +4,8 @@
    Placements: listing page, search results, member home, owner dashboard, and newsletters / summary emails only.
    Never in receipts, security, billing, agreements, booking or message emails. One ad per page, one per email. */
 (function () {
+  /* ADS_ENABLED: set to true to bring the sample ads, the ad settings box and the footer Ads link back. */
+  const ADS_ENABLED = false;
   const st = function () { const s = A.S; if (!s.ads) s.ads = { on: true, hidden: [], why: null, play: { region: 'south', species: ['Whitetail', 'Hog'], term: 'annual', acres: 2000, who: 'hunter' }, sample: 0 }; return s.ads; };
 
   /* tiny pictograms, 64x64, drawn with strokes */
@@ -82,7 +84,7 @@
   A.adRank = rank; A.adCtx = ctxOf;
   /* key = the page slot. A slot keeps the ad it was given for the visit (so re-rendering never flips it), unless the person hides it. */
   function pick(c, key) {
-    const S = st(); if (!S.on) return null;
+    const S = st(); if (!ADS_ENABLED || !S.on) return null;
     if (!key) { return rank(c)[0] || null; }
     S.pin = S.pin || {};
     const cur = S.pin[key];
@@ -179,9 +181,9 @@
   const _gp = A.shell.market;
   A.shell.market = function () {
     const p = A.route.split('-')[1];
-    if (p === 'ads') return marketHeader() + adsPage();
+    if (p === 'ads' && ADS_ENABLED) return marketHeader() + adsPage();
     const h = _gp.apply(this, arguments);
-    if (p === 'emailprefs') {
+    if (p === 'emailprefs' && ADS_ENABLED) {
       const S = st();
       return h.replace('<div class="row row-wrap mt16"><button type="button" class="btn" data-act="mp-unsub">', function () {
         return '<h3 class="mt24" style="font-size:18px">Ads</h3><label class="check ps-chk"><input type="checkbox" data-chg="ad-on"' + (S.on ? ' checked' : '') + '><span><strong>Show relevant offers from partners</strong><br><span class="small muted">One quiet, clearly labeled ad on some pages and in newsletters, matched to the land you look at. Turn it off any time.</span></span></label>' +
@@ -221,5 +223,5 @@
       '<div class="card mt24"><h3>Rules for sponsors</h3><ul class="small"><li>Firearms, ammunition and optics ads come only from licensed dealers, are age-gated, and never show a price for a gun that must transfer through a dealer.</li><li>No ads for anything illegal to hunt with in Texas, and no ads aimed at minors.</li><li>Every sponsor is reviewed before launch. Sponsors pay for placement; they do not buy leases, rankings or reviews.</li><li>Prototype: all sponsors here are made up. Attorney review is needed for the sponsor agreement, firearm-ad rules and email consent before this goes live.</li></ul></div></main>';
   }
   const _ft = A.footer;
-  A.footer = function () { return _ft.apply(this, arguments).replace('<button type="button" data-act="go" data-id="market-emailsys">Email system</button>', '<button type="button" data-act="go" data-id="market-emailsys">Email system</button><button type="button" data-act="go" data-id="market-ads">Ads</button>'); };
+  A.footer = function () { if (!ADS_ENABLED) return _ft.apply(this, arguments); return _ft.apply(this, arguments).replace('<button type="button" data-act="go" data-id="market-emailsys">Email system</button>', '<button type="button" data-act="go" data-id="market-emailsys">Email system</button><button type="button" data-act="go" data-id="market-ads">Ads</button>'); };
 })();
