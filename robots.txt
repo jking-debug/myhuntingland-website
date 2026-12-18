@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /demo/
 Disallow: /sign/
 Disallow: /d/
 Sitemap: https://myhuntingland.com/sitemap.xml
