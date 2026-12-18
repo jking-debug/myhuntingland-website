@@ -67,7 +67,7 @@ function mesquite(r, x, y, sc, M, sunX) {
   o += '<ellipse cx="' + f1(x + dir * 3 * sc) + '" cy="' + f1(y - 9 * sc) + '" rx="' + f1(5 * sc) + '" ry="' + f1(2.6 * sc) + '" fill="' + M.lite + '" opacity=".38"/>';
   return o;
 }
-function scene(seed, kind, opts) {
+function sceneArt(seed, kind, opts) {
   opts = opts || {};
   const r = rng(seed * 7 + 13), id = 'sk' + (++_uid), M = MOODS[Math.abs(seed * 3 + (seed >> 2)) % MOODS.length], dark = '#2A2F26';
   const h0 = 120 + r() * 26, sunX = 60 + r() * 280, sunY = M.sunY ? 52 + r() * 22 : h0 - 14 - r() * 18;
@@ -261,3 +261,26 @@ const PIN_META = {
   camera: { label: 'Camera', letter: 'C', color: '#2B5F8A' },
   gate:   { label: 'Gate',   letter: 'G', color: '#4A4F4B' }
 };
+
+/* REAL PHOTOS: every property/hunt scene now shows a real photograph (Wikimedia Commons, USFWS, NPS, TPWD).
+   Credits: /test-photos/credits.html. Illustrated scene() stays as sceneArt for trail-camera frames only. */
+const REAL_SET = {
+  '':        ['hc-landscape-a', 'brush-a', 'sunrise-b', 'hc-landscape-c', 'brush-tank-c'],
+  oak:       ['hc-landscape-b', 'sunrise-a', 'brush-tank-c', 'hc-landscape-c'],
+  tank:      ['brush-tank-a', 'brush-tank-b', 'brush-tank-c'],
+  feeder:    ['buck-b', 'doe-b', 'hogs-c', 'buck-c', 'turkey-b', 'doe-a'],
+  windmill:  ['hc-road-a', 'hc-road-c', 'brush-a', 'sunrise-a', 'hc-landscape-b'],
+  blind:     ['blind-a', 'hunter-a', 'pines-a', 'brush-a'],
+  hill:      ['hc-landscape-a', 'hc-landscape-c', 'hc-river-c'],
+  duck:      ['hunter-b', 'brush-tank-b', 'sunrise-a'],
+  lodge:     ['lodge-a', 'lodge-b', 'lodge-inside-a'],
+  river:     ['hc-river-a', 'hc-river-b', 'hc-river-c']
+};
+function realHash(s) { s = String(s); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return Math.abs(h); }
+function scene(seed, kind, opts) {
+  opts = opts || {};
+  if (opts.animal) { const an = opts.animal === 'hog' ? ['hogs-a', 'hogs-b', 'hogs-c'] : opts.animal === 'turkey' ? ['turkey-a', 'turkey-b', 'turkey-c'] : ['buck-b', 'buck-c', 'doe-a', 'doe-c', 'buck-a']; return '<img class="real-photo" src="/test-photos/' + an[realHash(seed + opts.animal) % an.length] + '-640.jpg" alt="' + esc(opts.label || 'Wildlife photo') + '" style="width:100%;height:100%;object-fit:cover;display:block">'; }
+  const set = REAL_SET[kind || ''] || REAL_SET[''];
+  const name = set[realHash(seed + '|' + (kind || '')) % set.length];
+  return '<img class="real-photo" src="/test-photos/' + name + '-640.jpg" alt="' + esc(opts.label || 'Photo of a Texas hunting property') + '" style="width:100%;height:100%;object-fit:cover;display:block">';
+}
