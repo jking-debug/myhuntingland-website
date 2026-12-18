@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://tmgfoaqknkbssxjfdhxk.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#17291E">
 <title>Coming Soon | myhuntingland.com: Hunting Leases, Day Hunts and Lodging</title>
 <meta name="description" content="The marketplace for hunting leases, day hunts, and lodging. Powered by AI listings. Find your next Texas hunt or list your land in minutes. Launching soon.">
@@ -36,8 +36,28 @@
   <p class="tagline">The marketplace for hunting leases, day hunts, and lodging.</p>
   <p class="powered"><span class="spark" aria-hidden="true">&#10022;</span> Powered by AI listings</p>
   <p class="lead">Texas land, Texas hunters, and one place for landowners to list their property and run their lease. We are putting the finishing touches on it now.</p>
-  <a class="btn" href="mailto:support@myhuntingland.com?subject=Notify%20me%20at%20launch">Tell me when you launch</a>
+  <a class="btn" href="#notify" id="notifybtn">Tell me when you launch</a>
 </div></div>
+
+<section id="notify" class="notify">
+  <div class="signup">
+    <h2>Be first to know when we launch</h2>
+    <p class="sub">Leave your email and we will tell you the day myhuntingland.com opens.</p>
+    <form id="soonform" novalidate>
+      <div class="row">
+        <label><span>Email</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+        <label><span>First name <span class="opt">(optional)</span></span><input type="text" name="first" autocomplete="given-name" maxlength="60"></label>
+      </div>
+      <label><span>I am a <span class="opt">(optional)</span></span>
+        <select name="interest"><option value="">Choose one</option><option value="landowner">Landowner</option><option value="hunter">Hunter</option><option value="outfitter">Outfitter or lodge</option></select>
+      </label>
+      <div class="hp" aria-hidden="true"><label><span>Website</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required> <span>I agree to receive launch updates and marketing emails from myhuntingland.com. I can unsubscribe at any time.</span></label>
+      <button class="btn" type="submit">Notify me</button>
+      <p class="note" id="soonnote" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 
 <section>
   <h2>What is myhuntingland.com?</h2>
@@ -69,5 +89,6 @@
   &copy; 2026 myhuntingland.com &middot; Houston, Texas
   <br><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a>
 </footer>
+<script src="/assets/soon.js" defer></script>
 </body>
 </html>
